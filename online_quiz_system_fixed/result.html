@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Result</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .pass {
+            color: limegreen;
+            font-weight: bold;
+        }
+
+        .fail {
+            color: #ff4d4d;
+            font-weight: bold;
+        }
+
+        .message {
+            margin-top: 20px;
+            font-size: 20px;
+        }
+
+        .result-box {
+            margin: 10px 0;
+            font-size: 20px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .btn-group button {
+            padding: 12px 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .btn-tryagain {
+            background: #7b39e6;
+            color: white;
+        }
+
+        .btn-tryagain:hover {
+            background: #5e22c4;
+            transform: translateY(-2px);
+        }
+
+        .btn-home {
+            background: #d86bff;
+            color: white;
+        }
+
+        .btn-home:hover {
+            background: #b84de0;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>📊 Quiz Result</h1>
+
+    <div class="result-box" id="user"></div>
+    <div class="result-box" id="score"></div>
+    <div class="result-box" id="percentage"></div>
+    <div class="result-box" id="result"></div>
+
+    <p class="message" id="message"></p>
+
+    <div class="btn-group">
+        <button class="btn-tryagain" onclick="window.location.href='quiz.html'">🔄 Try Again</button>
+        <button class="btn-home" onclick="window.location.href='index.html'">🏠 Home</button>
+    </div>
+
+</div>
+
+<script>
+    // Get data from localStorage
+    let username  = localStorage.getItem("username");
+    let scoreRaw  = localStorage.getItem("score");
+
+    // Validation — if data missing, redirect
+    if (!username || scoreRaw === null || scoreRaw === "") {
+        alert("⚠ No quiz data found! Redirecting...");
+        window.location.href = "index.html";
+    }
+
+    // Convert score to number — guard against NaN (e.g. tampered localStorage)
+    let score = Number(scoreRaw);
+    if (isNaN(score)) {
+        alert("⚠ Invalid quiz data! Redirecting...");
+        window.location.href = "index.html";
+    }
+
+    let total      = 20;
+    let percentage = ((score / total) * 100).toFixed(2);
+    let finalResult, message;
+
+    if (percentage >= 40) {
+        finalResult = "✅ PASS";
+        message     = "🎉 Congratulations! You passed the quiz. Keep it up!";
+    } else {
+        finalResult = "❌ FAIL";
+        message     = "😔 Better luck next time. Keep practicing!";
+    }
+
+    // Display everything
+    document.getElementById("user").innerHTML       = "👤 Username: <b>" + username + "</b>";
+    document.getElementById("score").innerHTML      = "📊 Score: <b>" + score + " / " + total + "</b>";
+    document.getElementById("percentage").innerHTML = "📈 Percentage: <b>" + percentage + "%</b>";
+    document.getElementById("message").innerHTML    = message;
+
+    let resultEl = document.getElementById("result");
+    resultEl.innerHTML = "Result: <span>" + finalResult + "</span>";
+
+    // Color the result
+    resultEl.querySelector("span").classList.add(percentage >= 40 ? "pass" : "fail");
+</script>
+
+</body>
+</html>

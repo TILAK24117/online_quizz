@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DBMS Quiz System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            background: url('https://images.unsplash.com/photo-1555949963-aa79dcee981c?q=80&w=1920&auto=format&fit=crop') no-repeat center center/cover;
+        }
+
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            width: 360px;
+            padding: 40px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            color: white;
+        }
+
+        .container h1 {
+            margin-bottom: 25px;
+            font-size: 30px;
+            letter-spacing: 1px;
+        }
+
+        .container input {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 20px;
+            border: none;
+            outline: none;
+            border-radius: 12px;
+            font-size: 16px;
+            background: white;
+            color: #333;
+            transition: 0.4s;
+        }
+
+        .container input:focus {
+            transform: scale(1.05);
+            animation: inputGlow 2s infinite;
+        }
+
+        @keyframes inputGlow {
+            0%   { box-shadow: 0 0 10px #00d2ff; }
+            25%  { box-shadow: 0 0 15px #3a7bd5; }
+            50%  { box-shadow: 0 0 20px #00c9a7; }
+            75%  { box-shadow: 0 0 15px #4facfe; }
+            100% { box-shadow: 0 0 20px #43e97b; }
+        }
+
+        .container button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            background: #d86bffe6;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .container button:hover {
+            transform: translateY(-3px);
+            background: #7b39e6ec;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .container p {
+            margin-top: 15px;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>💾 DBMS Quiz</h1>
+        <input type="text" id="username" placeholder="Enter Username">
+        <button onclick="login()">Start Quiz</button>
+        <p>Test your Database Knowledge 🚀</p>
+    </div>
+
+    <script>
+        function login() {
+            let username = document.getElementById("username").value.trim();
+
+            if (username === "") {
+                alert("⚠ Please enter your username to continue!");
+                return;
+            }
+
+            localStorage.setItem("username", username);
+            window.location.href = "quiz.html";
+        }
+
+        // Allow pressing Enter key to login
+        document.getElementById("username").addEventListener("keypress", function (e) {
+            if (e.key === "Enter") {
+                login();
+            }
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DBMS Quiz Page</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        #alertBox {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+        }
+        #alertInner {
+            background: #1e1e2e;
+            border: 2px solid #d86bff;
+            border-radius: 16px;
+            padding: 35px 30px;
+            max-width: 420px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 0 40px rgba(216,107,255,0.4);
+            color: white;
+            animation: popIn 0.25s ease;
+        }
+        @keyframes popIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to   { transform: scale(1);   opacity: 1; }
+        }
+        #popupMessage {
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            white-space: pre-line;
+            color: #eee;
+        }
+        .popup-btn {
+            padding: 11px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 5px;
+            transition: 0.2s;
+        }
+        #alertOkBtn     { background: #d86bff; color: white; }
+        #alertOkBtn:hover { background: #7b39e6; }
+        #confirmYesBtn  { background: #28a745; color: white; }
+        #confirmYesBtn:hover { background: #1e7e34; }
+        #confirmNoBtn   { background: #dc3545; color: white; }
+        #confirmNoBtn:hover  { background: #a71d2a; }
+        #confirmButtons { display: none; }
+    </style>
+</head>
+<body>
+
+<div id="alertBox">
+    <div id="alertInner">
+        <p id="popupMessage"></p>
+        <button class="popup-btn" id="alertOkBtn">OK</button>
+        <div id="confirmButtons">
+            <button class="popup-btn" id="confirmYesBtn">✅ Yes, Submit</button>
+            <button class="popup-btn" id="confirmNoBtn">❌ No, Go Back</button>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <h1>💾 DBMS Quiz</h1>
+    <p id="welcomeMsg" style="margin-bottom:20px;font-size:16px;color:#ccc;"></p>
+
+    <form id="quizForm">
+
+        <div class="question-box">
+            <p><b>1. What does DBMS stand for?</b></p>
+            <label><input type="radio" name="q1" value="A"> Data Backup Management System</label><br>
+            <label><input type="radio" name="q1" value="B"> Database Management System</label><br>
+            <label><input type="radio" name="q1" value="C"> Digital Basic Management System</label><br>
+            <label><input type="radio" name="q1" value="D"> Data Block Management System</label><br>
+        </div>
+
+        <div class="question-box">
+            <p><b>2. Which of the following is a DBMS software?</b></p>
+            <label><input type="radio" name="q2" value="A"> Oracle</label><br>
+            <label><input type="radio" name="q2" value="B"> HTML</label><br>
+            <label><input type="radio" name="q2" value="C"> Python</label><br>
+            <label><input type="radio" name="q2" value="D"> CSS</label><br>
+        </div>
+
+        <div class="question-box">
+            <p><b>3. Which language is used to manage data in DBMS?</b></p>
+            <label><input type="radio" name="q3" value="A"> HTML</label><br>
+            <label><input type="radio" name="q3" value="B"> SQL</label><br>
+            <label><input type="radio" name="q3" value="C"> C++</label><br>
+            <label><input type="radio" name="q3" value="D"> Java</label><br>
+        </div>
+
+        <div class="question-box">
+            <p><b>4. What is a table in DBMS?</b></p>
+            <label><input type="radio" name="q4" value="A"> File system</label><br>
+            <label><input type="radio" name="q4" value="B"> Collection of rows and columns</label><br>
+            <label><input type="radio" name="q4" value="C"> Programming function</label><br>
+            <label><input type="radio" name="q4" value="D"> Backup system</label><br>
+        </div>
+
+        <div class="question-box">
+            <p><b>5. Which key uniquely identifies a record?</b></p>
+            <label><input type="radio" name="q5" value="A"> Foreign Key</label><br>
+            <label><input type="radio" name="q5" value="B"> Primary Key</label><br>
+            <label><input type="radio" name="q5" value="C"> Candidate Key</label><br>
+            <label><input type="radio" name="q5" value="D"> Composite Key</label><br>
+        </div>
+
+        <div class="question-box">
+            <p><b>6. Which command is used to retrieve data?</b></p>
+            <label><input type="radio" name="q6" value="A"> INSERT</label><br>
+            <label><input type="radio" name="q6" value="B"> DELETE</label><br>
+            <label><input type="radio" name="q6" value="C"> SELECT</label><br>
+            <label><input type="radio" name="q6" value="D"> UPDATE</label><br>
+        </div>
+
+        <div class="question-box">
+            <p><b>7. Which of the following is NOT a DBMS?</b></p>
+            <label><input type="radio" name="q7" value="A"> Oracle</label><br>
+            <label><input type="radio" name="q7" value="B"> MySQL</label><br>
+            <label><input type="radio" name="q7" value="C"> MongoDB</label><br>
+            <label><input type="radio" name="q7" value="D"> Photoshop</label><br>
+        </div>
+
+        <div class="question-box">
+            <p><b>8. DBMS provides:</b></p>
+            <label><input type="radio" name="q8" value="A"> Data redundancy</label><br>
+            <label><input type="radio" name="q8" value="B"> Data isolation</label><br>
+            <label><input type="radio" name="q8" value="C"> Data security and sharing</label><br>
+            <label><input type="radio" name="q8" value="D"> Only storage</label><br>
+        </div>
+
+        <div class="question-box">
+            <p><b>9. What is a foreign key?</b></p>
+            <label><input type="radio" name="q9" value="A"> Primary key in same table</label><br>
+            <label><input type="radio" name="q9" value="B"> Encryption key</label><br>
+            <label><input type="radio" name="q9" value="C"> Links two tables</label><br>
+            <label><input type="radio" name="q9" value="D"> Backup key</label><br>
+        </div>
+
+        <div class="question-box">
+            <p><b>10. Which normal form removes repeating groups?</b></p>
+            <label><input type="radio" name="q10" value="A"> 1NF</label><br>
+            <label><input type="radio" name="q10" value="B"> 2NF</label><br>
+            <label><input type="radio" name="q10" value="C"> 3NF</label><br>
+            <label><input type="radio" name="q10" value="D"> BCNF</label><br>
+        </div>
+
+        <div class="question-box">
+            <p><b>11. Which command is used to add new data?</b></p>
+            <label><input type="radio" name="q11" value="A"> SELECT</label><br>
+            <label><input type="radio" name="q11" value="B"> INSERT</label><br>
+            <label><input type="radio" name="q11" value="C"> DROP</label><br>
+            <label><input type="radio" name="q11" value="D"> ALTER</label><br>
+        </div>
+
+        <div class="question-box">
+            <p><b>12. Which is a DBMS model?</b></p>
+            <label><input type="radio" name="q12" value="A"> Network Model</label><br>
+            <label><input type="radio" name="q12" value="B"> Spiral Model</label><br>
+            <label><input type="radio" name="q12" value="C"> Waterfall Model</label><br>
+            <label><input type="radio" name="q12" value="D"> Agile Model</label><br>
+        </div>
+
+        <div class="question-box">
+            <p><b>13. What is a schema?</b></p>
+            <label><input type="radio" name="q13" value="A"> UI design</label><br>
+            <label><input type="radio" name="q13" value="B"> Database structure</label><br>
+            <label><input type="radio" name="q13" value="C"> Code file</label><br>
+            <label><input type="radio" name="q13" value="D"> Report format</label><br>
+        </div>
+
+        <div class="question-box">
+            <p><b>14. Which command is used to delete data?</b></p>
+            <label><input type="radio" name="q14" value="A"> REMOVE</label><br>
+            <label><input type="radio" name="q14" value="B"> DELETE</label><br>
+            <label><input type="radio" name="q14" value="C"> ERASE</label><br>
+            <label><input type="radio" name="q14" value="D"> DROP</label><br>
+        </div>
+
+        <div class="question-box">
+            <p><b>15. Normalization is used to:</b></p>
+            <label><input type="radio" name="q15" value="A"> Increase redundancy</label><br>
+            <label><input type="radio" name="q15" value="B"> Decrease redundancy</label><br>
+            <label><input type="radio" name="q15" value="C"> Delete database</label><br>
+            <label><input type="radio" name="q15" value="D"> Encrypt data</label><br>
+        </div>
+
+        <div class="question-box">
+            <p><b>16. Which DBMS is open-source?</b></p>
+            <label><input type="radio" name="q16" value="A"> Oracle</label><br>
+            <label><input type="radio" name="q16" value="B"> MySQL</label><br>
+            <label><input type="radio" name="q16" value="C"> MS Access</label><br>
+            <label><input type="radio" name="q16" value="D"> SQL Server</label><br>
+        </div>
+
+        <div class="question-box">
+            <p><b>17. What is a tuple?</b></p>
+            <label><input type="radio" name="q17" value="A"> Column</label><br>
+            <label><input type="radio" name="q17" value="B"> Row in table</label><br>
+            <label><input type="radio" name="q17" value="C"> Database</label><br>
+            <label><input type="radio" name="q17" value="D"> Query</label><br>
+        </div>
+
+        <div class="question-box">
+            <p><b>18. SQL stands for:</b></p>
+            <label><input type="radio" name="q18" value="A"> Structured Query Language</label><br>
+            <label><input type="radio" name="q18" value="B"> Simple Query List</label><br>
+            <label><input type="radio" name="q18" value="C"> Standard Question Language</label><br>
+            <label><input type="radio" name="q18" value="D"> Sequential Query Logic</label><br>
+        </div>
+
+        <div class="question-box">
+            <p><b>19. Which operation is used to change data?</b></p>
+            <label><input type="radio" name="q19" value="A"> UPDATE</label><br>
+            <label><input type="radio" name="q19" value="B"> SELECT</label><br>
+            <label><input type="radio" name="q19" value="C"> INSERT</label><br>
+            <label><input type="radio" name="q19" value="D"> CREATE</label><br>
+        </div>
+
+        <div class="question-box">
+            <p><b>20. Which is a relational DBMS?</b></p>
+            <label><input type="radio" name="q20" value="A"> MongoDB</label><br>
+            <label><input type="radio" name="q20" value="B"> MySQL</label><br>
+            <label><input type="radio" name="q20" value="C"> Redis</label><br>
+            <label><input type="radio" name="q20" value="D"> Cassandra</label><br>
+        </div>
+
+        <button type="button" onclick="calculateScore()">Submit Quiz ✅</button>
+
+    </form>
+</div>
+
+<script>
+    let storedUser = localStorage.getItem("username");
+    if (!storedUser) {
+        window.location.href = "index.html";
+    } else {
+        document.getElementById("welcomeMsg").textContent = "👤 Welcome, " + storedUser + "!";
+    }
+
+    function showAlert(message, onOk) {
+        document.getElementById("popupMessage").innerText = message;
+        document.getElementById("alertBox").style.display = "flex";
+        document.getElementById("confirmButtons").style.display = "none";
+        document.getElementById("alertOkBtn").style.display = "inline-block";
+        document.getElementById("alertOkBtn").onclick = function () {
+            document.getElementById("alertBox").style.display = "none";
+            if (onOk) onOk();
+        };
+    }
+
+    function showConfirm(message, onYes, onNo) {
+        document.getElementById("popupMessage").innerText = message;
+        document.getElementById("alertBox").style.display = "flex";
+        document.getElementById("confirmButtons").style.display = "flex";
+        document.getElementById("alertOkBtn").style.display = "none";
+        document.getElementById("confirmYesBtn").onclick = function () {
+            document.getElementById("alertBox").style.display = "none";
+            if (onYes) onYes();
+        };
+        document.getElementById("confirmNoBtn").onclick = function () {
+            document.getElementById("alertBox").style.display = "none";
+            if (onNo) onNo();
+        };
+    }
+
+    function calculateScore() {
+        let score    = 0;
+        let username = localStorage.getItem("username");
+        if (!username) {
+            showAlert("⚠ Username not found! Redirecting...", function () {
+                window.location.href = "index.html";
+            });
+            return;
+        }
+        const answers = {
+            q1:"B",  q2:"A",  q3:"B",  q4:"B",  q5:"B",
+            q6:"C",  q7:"D",  q8:"C",  q9:"C",  q10:"A",
+            q11:"B", q12:"A", q13:"B", q14:"B", q15:"B",
+            q16:"B", q17:"B", q18:"A", q19:"A", q20:"B"
+        };
+        let skipped = [];
+        for (let key in answers) {
+            let selected = document.querySelector(`input[name="${key}"]:checked`);
+            if (!selected) {
+                skipped.push("Question " + key.replace("q", ""));
+            } else if (selected.value === answers[key]) {
+                score++;
+            }
+        }
+        if (skipped.length > 0) {
+            showConfirm(
+                "⚠ You skipped:\n\n" + skipped.join(", ") + "\n\nDo you still want to submit?",
+                function () { askFinalConfirm(score, username); },
+                function () { }
+            );
+        } else {
+            askFinalConfirm(score, username);
+        }
+    }
+
+    function askFinalConfirm(score, username) {
+        showConfirm(
+            "Are you sure you want to submit?\n\nYou cannot change answers after submission.",
+            function () { submitQuiz(score, username); },
+            function () { }
+        );
+    }
+
+    function submitQuiz(score, username) {
+        localStorage.setItem("score", score);
+
+        // Timeout: abort fetch if server doesn't respond within 8 seconds
+        const controller = new AbortController();
+        const timeoutId  = setTimeout(() => controller.abort(), 8000);
+
+        fetch("save_score.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username: username, marks: score }),
+            signal: controller.signal
+        })
+        .then(response => {
+            clearTimeout(timeoutId);
+            if (!response.ok) throw new Error("HTTP Error: " + response.status);
+            return response.json();
+        })
+        .then(data => {
+            if (data.status === "success") {
+                showAlert("✅ Submitted!\n\nYour score: " + score + " / 20", function () {
+                    window.location.href = "result.html";
+                });
+            } else {
+                showAlert("❌ Error: " + data.message);
+            }
+        })
+        .catch(error => {
+            clearTimeout(timeoutId);
+            showAlert("⚠ Server not reachable.\nShowing local result.", function () {
+                window.location.href = "result.html";
+            });
+        });
+    }
+</script>
+
+</body>
+</html>
